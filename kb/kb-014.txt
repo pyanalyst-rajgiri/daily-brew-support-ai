@@ -1,0 +1,3 @@
+- id: kb-014
+  topic: offers
+  text: Subscribe & Save offers 10% off recurring monthly deliveries of cold brew 6-packs and coffee beans. Subscriptions can be paused or cancelled anytime before the next dispatch.

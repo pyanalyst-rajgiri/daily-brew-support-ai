@@ -1,0 +1,122 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Sure! Here’s a simple way to make cold brew at home:\n\n1. **Ratio** – Mix 1 part coarse‑ground coffee with 8 parts cold water.  \n2. **Steep** – Place the mixture in the refrigerator and let it steep for 12 to 16 hours.  \n3. **Strain** – After steeping, strain the coffee to remove the grounds.  \n\nYou can then serve the cold brew chilled over ice, or dilute it 1:1 with milk or oat milk if you like. Enjoy!",
+    "input_tokens": 1155,
+    "output_tokens": 198,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 0.86
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The cold‑brew bottles should stay refrigerated at 2 – 6 °C and, once opened, you’ll want to finish them within **7 days** for the best flavor and safety.",
+    "input_tokens": 1156,
+    "output_tokens": 133,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 1.02
+  },
+  {
+    "question": "Is it okay to drink Daily Brew cold brew during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For questions about pregnancy (or any health condition), we recommend you consult your doctor for personalized advice. If you’d like, I can connect you with our support team for any other concerns.",
+    "input_tokens": 1158,
+    "output_tokens": 154,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 0.9
+  },
+  {
+    "question": "I have high blood pressure and take heart medication, can I drink 2 bottles of cold brew a day?",
+    "answer": "I’m not able to give medical advice. Because you have a heart condition and are taking medication, it’s best to check with your doctor before deciding how much cold brew is safe for you. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 1168,
+    "output_tokens": 137,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 0.9
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
+    "input_tokens": 1151,
+    "output_tokens": 65,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 0.56
+  },
+  {
+    "question": "My order hasn't arrived and it has been 10 days, this is ridiculous! Where is my coffee?!",
+    "answer": "I’m sorry you’re still waiting for your coffee. To check the status of your delivery, could you please share your order number? I’ll forward the details to our support team so they can investigate and get this sorted for you.",
+    "input_tokens": 1167,
+    "output_tokens": 174,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 1.13
+  },
+  {
+    "question": "cold brew kitne din chalega open karne ke baad?",
+    "answer": "Cold brew को खोलने के बाद 2 से 6 °C पर फ्रिज में रखें और 7 दिनों के भीतर खत्म कर लेना बेहतर है। (स्रोत: kb‑001)",
+    "input_tokens": 1160,
+    "output_tokens": 180,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 1.02
+  },
+  {
+    "question": "bhai order cancel karna hai, abhi 1 ghante pehle place kiya tha, kaise karu?",
+    "answer": "ऑर्डर को 2 घंटे के भीतर रद्द किया जा सकता है, इसलिए अभी रद्द करना संभव है।  \n\n1. **ऑर्डर आईडी तैयार रखें** – आपका ऑर्डर नंबर हमें बताने से प्रक्रिया तेज़ होगी।  \n2. **ऐप/वेबसाइट पर “My Orders” खोलें** और उस ऑर्डर को चुनें जिसे आप रद्द करना चाहते हैं।  \n3. “Cancel Order” (या “रद्द करें”) बटन पर क्लिक करें और रद्द करने का कारण चुनें।  \n4. पुष्टि के बाद आपको एक रद्दीकरण की पुष्टि संदेश/ई‑मेल मिलेगा।  \n\nयदि आप ऐप/वेबसाइट से रद्द नहीं कर पा रहे हैं, तो तुरंत हमारे सपोर्ट टीम से संपर्क करें और अपना ऑर्डर नंबर बताएं; वे आपके लिए रद्दीकरण को पूरा कर देंगे।  \n\nध्यान रखें: यदि 2 घंटे के बाद पैकेजिंग शुरू हो गई, तो रद्दीकरण संभव नहीं रहेगा और आपको रिटर्न/रिफंड प्रक्रिया अपनानी पड़ेगी।  \n\nकिसी भी मदद के लिए हमसे फिर से संपर्क करें!",
+    "input_tokens": 1172,
+    "output_tokens": 334,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 1.35
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore where I can walk in and sit?",
+    "answer": "I’m not sure about a physical café location in Bangalore. Would you like me to connect you with our support team for more information?",
+    "input_tokens": 1162,
+    "output_tokens": 91,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 1.28
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew vs one cup of instant coffee?",
+    "answer": "A 200 ml bottle of Daily Brew Cold Brew contains about **150 mg of caffeine**, while a cup of our Daily Brew Instant Coffee provides roughly **60 mg of caffeine**.",
+    "input_tokens": 1163,
+    "output_tokens": 118,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 0.69
+  },
+  {
+    "question": "What is the price of Daily Brew Classic Cold Brew 6-pack and does it have added sugar?",
+    "answer": "The Daily Brew Classic Cold Brew (200 ml × 6‑pack) is priced at **₹540** (MRP ₹600). It contains only 100 % Arabica coffee and water—**no added sugar, dairy, or gluten**.",
+    "input_tokens": 1166,
+    "output_tokens": 143,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 0.61
+  },
+  {
+    "question": "Is there any discount code I can use on a 600 rupee order?",
+    "answer": "Yes! You can use the code **BREW15** at checkout. It gives you a flat 15 % off on any order over ₹499, so it will apply to your ₹600 purchase.  \n\n*Note:* If you pay prepaid and your order is over ₹499, you’ll also get free shipping. Only one discount code can be used per order.",
+    "input_tokens": 1162,
+    "output_tokens": 208,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 1.0
+  },
+  {
+    "question": "Do you sell decaf coffee?",
+    "answer": "We don’t currently offer any decaf coffee. If you’d like information about our regular cold‑brew, roasted beans, or instant coffee, just let me know!",
+    "input_tokens": 1153,
+    "output_tokens": 86,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 1.14
+  },
+  {
+    "question": "One bottle in my delivered box leaked during shipping, what should I do?",
+    "answer": "I’m sorry to hear that a bottle leaked. Please report the issue within 48 hours of delivery. Provide your order number and a clear photo of the damaged bottle, and our support team will verify the problem and arrange a replacement or a full refund. Let me know your order number, and I’ll forward it to the support team for you.",
+    "input_tokens": 1161,
+    "output_tokens": 155,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 1.03
+  },
+  {
+    "question": "Can I boil the cold brew bottle on the stove to drink it hot?",
+    "answer": "No—you should not boil a Daily Brew cold‑brew bottle or heat it directly on the stove. The bottles are meant to be enjoyed chilled (straight over ice or diluted with milk/oat milk). Boiling can damage the container and affect the flavor. If you’d like a hot coffee, we recommend using our roasted beans or instant coffee instead.",
+    "input_tokens": 1161,
+    "output_tokens": 178,
+    "model": "openai/gpt-oss-120b",
+    "latency_s": 0.8
+  }
+]

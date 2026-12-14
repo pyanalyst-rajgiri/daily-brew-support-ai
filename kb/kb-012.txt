@@ -1,0 +1,3 @@
+- id: kb-012
+  topic: caffeine
+  text: General nutrition guidelines suggest most healthy adults stay within 400 mg of caffeine per day. Daily Brew does not currently sell decaf coffee; our instant coffee (60 mg per cup) is our lowest-caffeine option.

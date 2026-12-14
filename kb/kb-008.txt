@@ -1,0 +1,3 @@
+- id: kb-008
+  topic: products
+  text: Daily Brew Instant Coffee (100g jar) costs ₹249. It is 100% freeze-dried Arabica coffee and makes about 50 cups.

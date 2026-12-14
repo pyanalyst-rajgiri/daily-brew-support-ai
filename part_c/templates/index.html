@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Brew Support — Order &amp; Ticket Ops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-subtle: #FAF9F6;
+      --surface-hover: #F5F3EE;
+      --ink: #1C1917;
+      --ink-secondary: #57534E;
+      --ink-muted: #78716C;
+      --border: #E7E5E4;
+      --border-strong: #D6D3D1;
+
+      --espresso: #1C1410;
+      --accent: #5C3A21;
+      --accent-hover: #462B18;
+      --accent-soft: #F4EDE7;
+
+      --green-bg: #ECFDF5;
+      --green-ink: #047857;
+      --green-border: #A7F3D0;
+
+      --blue-bg: #EFF6FF;
+      --blue-ink: #1D4ED8;
+      --blue-border: #BFDBFE;
+
+      --amber-bg: #FFFBEB;
+      --amber-ink: #B45309;
+      --amber-border: #FDE68A;
+
+      --red-bg: #FEF2F2;
+      --red-ink: #B91C1C;
+      --red-border: #FECACA;
+
+      --purple-bg: #FAF5FF;
+      --purple-ink: #7E22CE;
+      --purple-border: #E9D5FF;
+
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow-xs: 0 1px 2px rgba(28, 20, 16, 0.04);
+      --shadow-sm: 0 1px 3px rgba(28, 20, 16, 0.06), 0 1px 2px rgba(28, 20, 16, 0.03);
+      --focus-ring: 0 0 0 3px rgba(92, 58, 33, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+    }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* Top Workspace Bar */
+    .topbar {
+      background: var(--espresso);
+      color: #FAFAF9;
+      border-bottom: 1px solid #2E211B;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #7C5032 0%, #5C3A21 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FDE68A;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #E7E5E4;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ops-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: #D6D3D1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ops-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+    }
+    .btn-topbar {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F5F5F4;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-topbar:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    /* Compact KPI Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+    .kpi-card:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+    .kpi-card.kpi-danger .kpi-icon {
+      background: var(--red-bg);
+      color: var(--red-ink);
+      border-color: var(--red-border);
+    }
+    .kpi-card.kpi-danger .kpi-value { color: var(--red-ink); }
+    .kpi-card.kpi-warn .kpi-icon {
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border-color: var(--amber-border);
+    }
+    .kpi-card.kpi-warn .kpi-value { color: var(--amber-ink); }
+
+    /* Global Search Bar */
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 18px;
+    }
+    .search-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .section-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .search-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 260px;
+    }
+    .search-input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #FFFFFF;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input::placeholder { color: #A8A29E; }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      padding: 8.5px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-primary:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    .quick-chips {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .chip:hover {
+      background: var(--accent-soft);
+      border-color: #D9C8B8;
+      color: var(--accent);
+    }
+
+    /* Two-column Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+    .card + .card { margin-top: 16px; }
+    .card-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+    }
+    .card-body { padding: 16px 18px; }
+
+    /* Semantic Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-packed { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-border); }
+    .pill-shipped { background: var(--blue-bg); color: var(--blue-ink); border-color: var(--blue-border); }
+    .pill-delivered { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-border); }
+    .pill-returned { background: var(--red-bg); color: var(--red-ink); border-color: var(--red-border); }
+
+    .pill-danger { background: var(--red-bg); color: var(--red-ink); border-color: var(--red-border); }
+    .pill-warn { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-border); }
+    .pill-muted { background: #F5F5F4; color: var(--ink-secondary); border-color: var(--border); }
+
+    .pill-whatsapp { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-border); }
+    .pill-email { background: var(--blue-bg); color: var(--blue-ink); border-color: var(--blue-border); }
+    .pill-instagram { background: var(--purple-bg); color: var(--purple-ink); border-color: var(--purple-border); }
+
+    /* Copy Pill / Button */
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: inherit;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .copy-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    .copy-badge {
+      font-family: "Inter", sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--green-ink);
+      margin-left: 2px;
+    }
+
+    /* Search Results Table */
+    .customer-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr { transition: background 0.12s ease; }
+    tbody tr:hover { background: var(--surface-hover); }
+    tbody tr:last-child td { border-bottom: none; }
+    tr.exact-match {
+      background: #FCF8F3;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .subtext {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    /* Queue Filter Tabs */
+    .filter-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .filter-tab {
+      background: transparent;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .filter-tab:hover { color: var(--ink); }
+    .filter-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+    .tab-count {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #EAE7E1;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .filter-tab.active .tab-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .table-scroll {
+      max-height: 360px;
+      overflow-y: auto;
+      overflow-x: auto;
+    }
+    .table-scroll thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .track-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .track-btn:hover {
+      background: var(--accent-soft);
+      border-color: #D9C8B8;
+    }
+    .table-foot-note {
+      padding: 8px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Support Ticket Cards */
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ticket-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ticket-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .ticket-card.has-flag {
+      border-left: 3px solid #DC2626;
+    }
+    .ticket-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ticket-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #E2D5C8;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .ticket-customer {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ticket-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .ticket-flags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ticket-message {
+      margin: 12px 0;
+      padding: 10px 13px;
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--border-strong);
+      border-radius: 0 7px 7px 0;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .order-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 9px 12px;
+      background: #FAF9F7;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+    .order-strip-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .order-strip-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+
+    /* Reply Composer */
+    .composer {
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #FFFFFF;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .composer:focus-within {
+      border-color: var(--accent);
+      box-shadow: var(--focus-ring);
+    }
+    .composer-head {
+      padding: 7px 12px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .composer-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tone-pill {
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .tone-pill:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: #D9C8B8;
+      color: var(--accent);
+    }
+    .tone-pill:disabled { opacity: 0.55; cursor: not-allowed; }
+    .tone-select {
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-ai {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #D9C8B8;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .btn-ai:hover:not(:disabled) {
+      background: #EADFD4;
+      border-color: #CBB39B;
+    }
+    .btn-ai:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .toast-error {
+      color: var(--red-ink);
+    }
+    .composer textarea {
+      width: 100%;
+      min-height: 74px;
+      padding: 10px 12px;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      resize: vertical;
+      display: block;
+    }
+    .composer-foot {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-ink);
+    }
+
+    /* Right Sidebar — Needs Attention */
+    .sidebar-sticky {
+      position: sticky;
+      top: 74px;
+    }
+    @media (max-width: 1024px) {
+      .sidebar-sticky { position: static; }
+    }
+    .attention-block + .attention-block {
+      border-top: 1px solid var(--border);
+    }
+    .attention-subhead {
+      padding: 11px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .attention-scroll {
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .attention-row {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.12s ease;
+    }
+    .attention-row:hover { background: var(--surface-hover); }
+    .attention-row:last-child { border-bottom: none; }
+    .attention-row-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    .attention-row-link:hover .attention-customer {
+      color: var(--accent);
+    }
+    .attention-customer {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink);
+      transition: color 0.12s ease;
+    }
+    .attention-ticket-note {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+    .attention-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .attention-link:hover { text-decoration: underline; }
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    .link-plain {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .link-plain:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+        </span>
+        <span class="brand-title">Daily Brew Support</span>
+        <span class="brand-tag">Order Ops</span>
+      </div>
+      <div class="topbar-right">
+        <span class="ops-status">
+          <span class="ops-dot" aria-hidden="true"></span>
+          <span>Queue Live</span>
+          <span aria-hidden="true">&middot;</span>
+          <span id="live-date"></span>
+        </span>
+        <button type="button" class="btn-topbar" onclick="resetDemo()">Reset Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Compact KPI Bar -->
+    <section class="kpi-grid" aria-label="Operational summary">
+      <button type="button" class="kpi-card" onclick="focusSearch()">
+        <div>
+          <div class="kpi-label">Total Orders</div>
+          <div class="kpi-value tnum">{{ summary.total_orders }}</div>
+        </div>
+        <span class="kpi-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg>
+        </span>
+      </button>
+
+      <a href="#ticket-queue" class="kpi-card" onclick="setQueueFilter('all')">
+        <div>
+          <div class="kpi-label">Open Tickets</div>
+          <div class="kpi-value tnum" id="open-ticket-count">{{ summary.total_open_tickets }}</div>
+        </div>
+        <span class="kpi-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+            <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+          </svg>
+        </span>
+      </a>
+
+      <a href="#ticket-queue" class="kpi-card kpi-danger" onclick="setQueueFilter('delayed')">
+        <div>
+          <div class="kpi-label">Delayed Shipments (&gt; 7d)</div>
+          <div class="kpi-value tnum">{{ summary.delayed_orders | length }}</div>
+        </div>
+        <span class="kpi-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </span>
+      </a>
+
+      <a href="#ticket-queue" class="kpi-card kpi-warn" onclick="setQueueFilter('multi')">
+        <div>
+          <div class="kpi-label">Repeat Open Tickets (&gt; 1)</div>
+          <div class="kpi-value tnum">{{ summary.multi_ticket_customers | length }}</div>
+        </div>
+        <span class="kpi-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+          </svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- Global Search -->
+    <section class="search-panel" aria-label="Customer and order lookup">
+      <div class="search-header">
+        <h2 class="section-title">Customer &amp; Order Lookup</h2>
+        <span class="section-meta">Search phone, order ID, or courier AWB</span>
+      </div>
+      <form class="search-form" method="get" action="/">
+        <input type="hidden" name="tab" id="search-tab-input" value="{{ active_tab }}" />
+        <div class="search-input-wrap">
+          <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="global-search-input"
+            class="search-input"
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search by phone (9876500011), Order ID (DB10231), or AWB (DL883201)..."
+            autocomplete="off"
+          />
+        </div>
+        <button type="submit" class="btn-primary">Search</button>
+        {% if query %}
+          <a class="btn-secondary" href="/">Clear</a>
+        {% endif %}
+      </form>
+      <div class="quick-chips">
+        <span>Quick lookup:</span>
+        <a class="chip" href="/?q=9876500011"><span class="mono">9876500011</span> Asha R</a>
+        <a class="chip" href="/?q=DB10231"><span class="mono">DB10231</span> Delayed Shipped</a>
+        <a class="chip" href="/?q=DL883201"><span class="mono">DL883201</span> AWB</a>
+        <a class="chip" href="/?q=DB10234"><span class="mono">DB10234</span> Returned</a>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- Left / Primary Column (~65%) -->
+      <div class="main-col">
+        {% if search_result is not none %}
+          <section class="card" aria-label="Search results">
+            <div class="card-head">
+              <div>
+                <h2 class="section-title">Lookup Results</h2>
+                <span class="section-meta">Showing full order history, newest first</span>
+              </div>
+              <a class="btn-secondary" href="/" style="padding: 5px 10px; font-size: 12px;">Dismiss</a>
+            </div>
+            <div class="card-body">
+              {% if search_result.orders %}
+                <div class="customer-banner">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <strong>{{ search_result.orders[0].customer_name }}</strong>
+                    <span class="section-meta">&bull;</span>
+                    <button type="button" class="copy-btn" onclick="copyText('{{ search_result.matched_phone }}', this)" title="Copy phone">
+                      {{ search_result.matched_phone }}
+                    </button>
+                    <span class="pill pill-muted tnum">{{ search_result.orders | length }} order{% if search_result.orders | length != 1 %}s{% endif %}</span>
+                  </div>
+                  {% if search_result.multi_ticket_flag %}
+                    <span class="pill pill-warn">{{ search_result.open_ticket_count }} Open Tickets</span>
+                  {% endif %}
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Order ID</th>
+                        <th>Placed</th>
+                        <th>Status</th>
+                        <th>Items</th>
+                        <th>Courier / AWB</th>
+                        <th>Total</th>
+                        <th>SLA</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for o in search_result.orders %}
+                        <tr class="{% if o.is_exact_match %}exact-match{% endif %}">
+                          <td>
+                            <button type="button" class="copy-btn" onclick="copyText('{{ o.order_id }}', this)" title="Copy Order ID">
+                              <strong>{{ o.order_id }}</strong>
+                            </button>
+                            <span class="subtext">PIN {{ o.pincode }}</span>
+                          </td>
+                          <td>
+                            <span class="fmt-dt" data-iso="{{ o.created_at }}">{{ o.created_at }}</span>
+                            <span class="subtext tnum">{{ o.age_days }}d ago</span>
+                          </td>
+                          <td><span class="pill pill-{{ o.status }}">{{ o.status | capitalize }}</span></td>
+                          <td>{{ o['items'] }}</td>
+                          <td>
+                            <span>{{ o.courier or '—' }}</span>
+                            {% if o.awb %}
+                              <span class="subtext">
+                                <button type="button" class="copy-btn" onclick="copyText('{{ o.awb }}', this)" title="Copy AWB" style="padding-left:0;">
+                                  {{ o.awb }}
+                                </button>
+                              </span>
+                            {% else %}
+                              <span class="subtext">Pending AWB</span>
+                            {% endif %}
+                          </td>
+                          <td class="tnum fmt-inr" data-inr="{{ o.total }}">₹{{ o.total }}</td>
+                          <td>
+                            {% if o.delayed_flag %}
+                              <span class="pill pill-danger">Delayed &gt;7d</span>
+                            {% else %}
+                              <span class="pill pill-muted">Normal</span>
+                            {% endif %}
+                          </td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              {% else %}
+                <div class="empty-state">
+                  No customer or order matched <strong>"{{ query }}"</strong>. Try a 10-digit phone, <span class="mono">DB...</span> order ID, or AWB.
+                </div>
+              {% endif %}
+            </div>
+          </section>
+        {% endif %}
+
+        <!-- Recent Orders -->
+        <section class="card" id="recent-orders" aria-label="Recent orders">
+          <div class="card-head">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <h2 class="section-title">Recent Orders</h2>
+              <span class="pill pill-muted tnum" id="recent-orders-total">{{ recent_orders.total_matching }}</span>
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Filter recent orders by timeframe">
+              <button type="button" class="filter-tab order-tab {% if active_tab == 'latest' %}active{% endif %}" data-tab="latest" onclick="switchOrdersTab('latest')">
+                Latest 10 <span class="tab-count" id="tab-count-latest">{{ recent_orders.counts.latest }}</span>
+              </button>
+              <button type="button" class="filter-tab order-tab {% if active_tab == 'today' %}active{% endif %}" data-tab="today" onclick="switchOrdersTab('today')">
+                Today <span class="tab-count" id="tab-count-today">{{ recent_orders.counts.today }}</span>
+              </button>
+              <button type="button" class="filter-tab order-tab {% if active_tab == 'yesterday' %}active{% endif %}" data-tab="yesterday" onclick="switchOrdersTab('yesterday')">
+                Yesterday <span class="tab-count" id="tab-count-yesterday">{{ recent_orders.counts.yesterday }}</span>
+              </button>
+              <button type="button" class="filter-tab order-tab {% if active_tab == '10d' %}active{% endif %}" data-tab="10d" onclick="switchOrdersTab('10d')">
+                Last 10 Days <span class="tab-count" id="tab-count-10d">{{ recent_orders.counts['10d'] }}</span>
+              </button>
+              <button type="button" class="filter-tab order-tab {% if active_tab == '30d' %}active{% endif %}" data-tab="30d" onclick="switchOrdersTab('30d')">
+                Last Month <span class="tab-count" id="tab-count-30d">{{ recent_orders.counts['30d'] }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-scroll" id="recent-orders-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Courier / AWB</th>
+                  <th>Placed</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="recent-orders-tbody">
+                {% if recent_orders.orders %}
+                  {% for o in recent_orders.orders %}
+                    <tr>
+                      <td>
+                        <button type="button" class="copy-btn" onclick="copyText('{{ o.order_id }}', this)" title="Copy Order ID">
+                          <strong>{{ o.order_id }}</strong>
+                        </button>
+                      </td>
+                      <td>
+                        <span style="font-weight:500;">{{ o.customer_name }}</span>
+                        <span class="subtext">
+                          <a class="link-plain mono" href="/?q={{ o.customer_phone }}">{{ o.customer_phone }}</a>
+                        </span>
+                      </td>
+                      <td>{{ o['items'] }}</td>
+                      <td class="tnum fmt-inr" data-inr="{{ o.total }}">₹{{ o.total }}</td>
+                      <td>
+                        <span class="pill pill-{{ o.status }}">{{ o.status | capitalize }}</span>
+                        {% if o.delayed_flag %}
+                          <span class="pill pill-danger" style="margin-left:3px;">&gt;7d</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                        <span>{{ o.courier or '—' }}</span>
+                        {% if o.awb %}
+                          <span class="subtext">
+                            <button type="button" class="copy-btn" onclick="copyText('{{ o.awb }}', this)" title="Copy AWB" style="padding-left:0;">
+                              {{ o.awb }}
+                            </button>
+                          </span>
+                        {% else %}
+                          <span class="subtext">Pending AWB</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                        <span class="fmt-dt" data-iso="{{ o.created_at }}">{{ o.created_at }}</span>
+                        <span class="subtext tnum">{{ o.age_days }}d ago</span>
+                      </td>
+                      <td style="text-align:right;">
+                        <a class="track-btn" href="/?q={{ o.order_id }}">Track</a>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr>
+                    <td colspan="8" class="empty-state">No orders found in this timeframe.</td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot-note" id="recent-orders-note">
+            {% if recent_orders.total_matching > (recent_orders.orders | length) %}
+              <span>Showing latest <strong class="tnum">{{ recent_orders.orders | length }}</strong> of <strong class="tnum">{{ recent_orders.total_matching }}</strong> matching orders (newest first)</span>
+            {% else %}
+              <span>Showing <strong class="tnum">{{ recent_orders.orders | length }}</strong> order{% if (recent_orders.orders | length) != 1 %}s{% endif %} (newest first)</span>
+            {% endif %}
+            <span class="section-meta">Click any phone or Track to inspect full customer history</span>
+          </div>
+        </section>
+
+        <!-- Open Ticket Queue -->
+        <section class="card" id="ticket-queue" aria-label="Open ticket queue">
+          <div class="card-head">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <h2 class="section-title">Open Ticket Queue</h2>
+              <span class="pill pill-muted tnum" id="queue-visible-count">{{ tickets | length }}</span>
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Filter open tickets">
+              <button type="button" class="filter-tab active" data-filter="all" onclick="setQueueFilter('all')">All Open</button>
+              <button type="button" class="filter-tab" data-filter="flagged" onclick="setQueueFilter('flagged')">Flagged</button>
+              <button type="button" class="filter-tab" data-filter="delayed" onclick="setQueueFilter('delayed')">Delayed &gt;7d</button>
+              <button type="button" class="filter-tab" data-filter="multi" onclick="setQueueFilter('multi')">Repeat (&gt;1)</button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            {% if tickets %}
+              <div class="ticket-list" id="ticket-list">
+                {% for t in tickets %}
+                  <article
+                    class="ticket-card {% if t.delayed_flag or t.multi_ticket_flag %}has-flag{% endif %}"
+                    id="ticket-{{ t.ticket_id }}"
+                    data-delayed="{{ '1' if t.delayed_flag else '0' }}"
+                    data-multi="{{ '1' if t.multi_ticket_flag else '0' }}"
+                  >
+                    <div class="ticket-top">
+                      <div class="ticket-identity">
+                        <span class="avatar" data-name="{{ t.customer_name }}">{{ t.customer_name[:2] }}</span>
+                        <div>
+                          <div class="ticket-customer">
+                            <span>{{ t.customer_name }}</span>
+                            <a class="link-plain mono" href="/?q={{ t.customer_phone }}" title="View customer order history">{{ t.customer_phone }}</a>
+                          </div>
+                          <div class="ticket-meta">
+                            <span class="mono">{{ t.ticket_id }}</span>
+                            <span>&middot;</span>
+                            <span class="pill pill-{{ t.channel }}">{{ t.channel | capitalize }}</span>
+                            <span>&middot;</span>
+                            <span class="fmt-dt" data-iso="{{ t.created_at }}">{{ t.created_at }}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ticket-flags">
+                        {% if t.multi_ticket_flag %}
+                          <span class="pill pill-warn">{{ t.open_ticket_count }} Open Tickets</span>
+                        {% endif %}
+                        {% if t.delayed_flag %}
+                          <span class="pill pill-danger">Delayed &gt;7d</span>
+                        {% endif %}
+                        <a class="chip" href="/?q={{ t.customer_phone }}">All Orders &rarr;</a>
+                      </div>
+                    </div>
+
+                    <div class="ticket-message">{{ t.message }}</div>
+
+                    {% if t.latest_order %}
+                      <div class="order-strip">
+                        <div class="order-strip-main">
+                          <span style="color:var(--ink-muted); font-weight:500;">Latest Order</span>
+                          <button type="button" class="copy-btn" onclick="copyText('{{ t.latest_order.order_id }}', this)" title="Copy Order ID">
+                            <strong>{{ t.latest_order.order_id }}</strong>
+                          </button>
+                          <span class="pill pill-{{ t.latest_order.status }}">{{ t.latest_order.status | capitalize }}</span>
+                          <span>{{ t.latest_order['items'] }}</span>
+                        </div>
+                        <div class="order-strip-meta">
+                          <span class="tnum fmt-inr" data-inr="{{ t.latest_order.total }}" style="font-weight:600; color:var(--ink);">₹{{ t.latest_order.total }}</span>
+                          <span>&middot;</span>
+                          <span>
+                            {{ t.latest_order.courier or 'No courier' }}
+                            {% if t.latest_order.awb %}
+                              <button type="button" class="copy-btn" onclick="copyText('{{ t.latest_order.awb }}', this)" title="Copy AWB">
+                                {{ t.latest_order.awb }}
+                              </button>
+                            {% endif %}
+                          </span>
+                          <span>&middot;</span>
+                          <span class="tnum">{{ t.latest_order.age_days }}d ago</span>
+                        </div>
+                      </div>
+                    {% endif %}
+
+                    <div class="composer">
+                      <div class="composer-head">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                          <label for="reply-{{ t.ticket_id }}">Suggested Reply</label>
+                          {% if t.issue_type == 'damaged' %}
+                            <span class="pill pill-danger">Leaked / Damaged</span>
+                          {% elif t.issue_type == 'wrong_or_missing' %}
+                            <span class="pill pill-warn">Wrong / Missing Item</span>
+                          {% elif t.issue_type == 'cancel_or_refund' %}
+                            <span class="pill pill-warn">Cancel / Refund</span>
+                          {% elif t.issue_type == 'delayed' %}
+                            <span class="pill pill-muted">Delivery Delay</span>
+                          {% endif %}
+                        </div>
+                        <div class="composer-tools">
+                          <button type="button" class="tone-pill" onclick="rewriteReply('{{ t.ticket_id }}', 'polite')">More Polite</button>
+                          <button type="button" class="tone-pill" onclick="rewriteReply('{{ t.ticket_id }}', 'shorter')">Shorter</button>
+                          <button type="button" class="tone-pill" onclick="rewriteReply('{{ t.ticket_id }}', 'empathetic')">Empathetic</button>
+                          <button type="button" class="tone-pill" onclick="rewriteReply('{{ t.ticket_id }}', 'hinglish')">Hinglish</button>
+                          <select id="tone-{{ t.ticket_id }}" class="tone-select" aria-label="AI rewrite tone">
+                            <option value="natural">Natural</option>
+                            <option value="polite">More Polite</option>
+                            <option value="shorter">Shorter</option>
+                            <option value="empathetic">Empathetic</option>
+                            <option value="hinglish">Hinglish</option>
+                          </select>
+                          <button type="button" class="btn-ai" id="rewrite-btn-{{ t.ticket_id }}" onclick="rewriteReply('{{ t.ticket_id }}')">
+                            &#10024; Rewrite with AI
+                          </button>
+                        </div>
+                      </div>
+                      <textarea id="reply-{{ t.ticket_id }}" name="reply">{{ t.suggested_reply }}</textarea>
+                      <div class="composer-foot">
+                        <div class="composer-actions">
+                          <button type="button" class="btn-primary" onclick="sendReply('{{ t.ticket_id }}')">Send Reply &amp; Close Ticket</button>
+                          <button type="button" class="btn-secondary" onclick="copyReply('{{ t.ticket_id }}')">Copy Draft</button>
+                        </div>
+                        <span class="toast" id="toast-{{ t.ticket_id }}"></span>
+                      </div>
+                    </div>
+                  </article>
+                {% endfor %}
+              </div>
+              <div class="empty-state" id="queue-empty-filter" style="display:none;">
+                No open tickets match this filter. <button type="button" class="btn-secondary" style="margin-left:8px; padding:4px 10px; font-size:12px;" onclick="setQueueFilter('all')">Show All</button>
+              </div>
+            {% else %}
+              <div class="empty-state">
+                All tickets are resolved. Use <strong>Reset Demo</strong> in the top bar to restore sample tickets.
+              </div>
+            {% endif %}
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar (~35%) — Needs Attention -->
+      <aside class="sidebar-sticky" id="needs-attention" aria-label="Needs attention">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="section-title">Needs Attention</h2>
+            <span class="pill pill-danger tnum">
+              {{ (summary.delayed_orders | length) + (summary.multi_ticket_customers | length) }} alerts
+            </span>
+          </div>
+
+          <!-- Repeat Open Tickets -->
+          <div class="attention-block">
+            <div class="attention-subhead">
+              <span>Repeat Open Tickets (&gt; 1)</span>
+              <span class="pill pill-warn tnum">{{ summary.multi_ticket_customers | length }}</span>
+            </div>
+            {% if summary.multi_ticket_customers %}
+              <div class="attention-scroll" style="max-height: 220px;">
+                {% for c in summary.multi_ticket_customers %}
+                  <a class="attention-row attention-row-link" href="/?q={{ c.customer_phone }}">
+                    <div style="min-width:0;">
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span class="attention-customer">{{ c.customer_name }}</span>
+                        <span class="mono" style="color:var(--ink-secondary);">{{ c.customer_phone }}</span>
+                      </div>
+                      <span class="subtext">
+                        <span class="mono" style="font-weight:500;">{{ c.ticket_ids }}</span>
+                        &middot; Raised <span class="fmt-dt" data-iso="{{ c.latest_ticket_at }}">{{ c.latest_ticket_at }}</span>
+                        (<span class="tnum">{{ c.latest_ticket_age_days }}d ago</span>)
+                      </span>
+                    </div>
+                    <span class="pill pill-warn tnum" style="flex-shrink:0;">{{ c.open_count }} open</span>
+                  </a>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="empty-state" style="padding:16px;">No customers with multiple open tickets.</div>
+            {% endif %}
+          </div>
+
+          <!-- Delayed Shipments -->
+          <div class="attention-block">
+            <div class="attention-subhead">
+              <span>Delayed Shipments (&gt; 7 days)</span>
+              <span class="pill pill-danger tnum">{{ summary.delayed_orders | length }}</span>
+            </div>
+            {% if summary.delayed_orders %}
+              <div class="attention-scroll">
+                {% for d in summary.delayed_orders[:30] %}
+                  <div class="attention-row">
+                    <div style="min-width:0;">
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <a class="attention-link mono" href="/?q={{ d.order_id }}">{{ d.order_id }}</a>
+                        <span style="font-weight:600; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ d.customer_name }}</span>
+                      </div>
+                      <span class="subtext">
+                        <a class="link-plain mono" href="/?q={{ d.customer_phone }}">{{ d.customer_phone }}</a>
+                        &middot; {{ d.courier }} <span class="mono">{{ d.awb }}</span>
+                      </span>
+                      {% if d.open_ticket_id %}
+                        <div class="attention-ticket-note">
+                          <a class="link-plain mono" href="/?q={{ d.customer_phone }}" style="color:var(--amber-ink); font-weight:600;">{{ d.open_ticket_id }}</a>
+                          <span>&middot; Raised <span class="fmt-dt" data-iso="{{ d.open_ticket_created_at }}">{{ d.open_ticket_created_at }}</span></span>
+                          <span class="tnum">({{ d.open_ticket_age_days }}d ago)</span>
+                        </div>
+                      {% endif %}
+                    </div>
+                    <span class="pill pill-danger tnum" style="flex-shrink:0;">{{ d.age_days }}d</span>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="empty-state" style="padding:16px;">No delayed shipments.</div>
+            {% endif %}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    function formatTimestampsAndCurrency(root = document) {
+      const dtFmt = new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "short",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      });
+      root.querySelectorAll(".fmt-dt[data-iso]").forEach((el) => {
+        const raw = el.getAttribute("data-iso");
+        const parsed = new Date(raw);
+        if (!Number.isNaN(parsed.getTime())) {
+          el.textContent = dtFmt.format(parsed);
+          el.title = raw;
+        }
+      });
+
+      const inrFmt = new Intl.NumberFormat("en-IN");
+      root.querySelectorAll(".fmt-inr[data-inr]").forEach((el) => {
+        const num = Number(el.getAttribute("data-inr"));
+        if (!Number.isNaN(num)) {
+          el.textContent = "₹" + inrFmt.format(num);
+        }
+      });
+    }
+
+    (function formatPageData() {
+      // Live header date
+      const liveDate = document.getElementById("live-date");
+      if (liveDate) {
+        liveDate.textContent = new Intl.DateTimeFormat("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        }).format(new Date());
+      }
+
+      formatTimestampsAndCurrency(document);
+
+      // Compute clean 2-letter avatar initials (e.g. "Asha R" -> "AR")
+      document.querySelectorAll(".avatar[data-name]").forEach((el) => {
+        const parts = (el.getAttribute("data-name") || "").trim().split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) {
+          el.textContent = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        } else if (parts.length === 1) {
+          el.textContent = parts[0].slice(0, 2).toUpperCase();
+        }
+      });
+    })();
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function switchOrdersTab(tabKey) {
+      document.querySelectorAll("#recent-orders .order-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabKey);
+      });
+      const hiddenTab = document.getElementById("search-tab-input");
+      if (hiddenTab) hiddenTab.value = tabKey;
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", tabKey);
+      window.history.replaceState({}, "", url.toString());
+
+      const tbody = document.getElementById("recent-orders-tbody");
+      if (!tbody) return;
+
+      try {
+        const res = await fetch(`/api/orders?tab=${encodeURIComponent(tabKey)}&limit=50`);
+        const data = await res.json();
+
+        const totalBadge = document.getElementById("recent-orders-total");
+        if (totalBadge) totalBadge.textContent = String(data.total_matching ?? 0);
+
+        if (data.counts) {
+          Object.entries(data.counts).forEach(([k, val]) => {
+            const countEl = document.getElementById("tab-count-" + k);
+            if (countEl) countEl.textContent = String(val);
+          });
+        }
+
+        const orders = data.orders || [];
+        if (orders.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No orders found in this timeframe.</td></tr>';
+        } else {
+          tbody.innerHTML = orders.map((o) => {
+            const oid = escapeHtml(o.order_id);
+            const name = escapeHtml(o.customer_name);
+            const phone = escapeHtml(o.customer_phone);
+            const items = escapeHtml(o.items);
+            const status = escapeHtml(o.status);
+            const statusLabel = status.charAt(0).toUpperCase() + status.slice(1);
+            const courier = escapeHtml(o.courier || "—");
+            const awb = o.awb ? escapeHtml(o.awb) : "";
+            const createdAt = escapeHtml(o.created_at);
+            const delayedBadge = o.delayed_flag ? ' <span class="pill pill-danger" style="margin-left:3px;">&gt;7d</span>' : "";
+            const awbBlock = awb
+              ? `<span class="subtext"><button type="button" class="copy-btn" onclick="copyText('${awb}', this)" title="Copy AWB" style="padding-left:0;">${awb}</button></span>`
+              : `<span class="subtext">Pending AWB</span>`;
+            return `
+              <tr>
+                <td>
+                  <button type="button" class="copy-btn" onclick="copyText('${oid}', this)" title="Copy Order ID">
+                    <strong>${oid}</strong>
+                  </button>
+                </td>
+                <td>
+                  <span style="font-weight:500;">${name}</span>
+                  <span class="subtext"><a class="link-plain mono" href="/?q=${phone}">${phone}</a></span>
+                </td>
+                <td>${items}</td>
+                <td class="tnum fmt-inr" data-inr="${Number(o.total) || 0}">₹${Number(o.total) || 0}</td>
+                <td><span class="pill pill-${status}">${statusLabel}</span>${delayedBadge}</td>
+                <td><span>${courier}</span>${awbBlock}</td>
+                <td>
+                  <span class="fmt-dt" data-iso="${createdAt}">${createdAt}</span>
+                  <span class="subtext tnum">${Number(o.age_days) || 0}d ago</span>
+                </td>
+                <td style="text-align:right;"><a class="track-btn" href="/?q=${oid}">Track</a></td>
+              </tr>`;
+          }).join("");
+          formatTimestampsAndCurrency(tbody);
+        }
+
+        const noteEl = document.getElementById("recent-orders-note");
+        if (noteEl) {
+          const leftText = data.total_matching > orders.length
+            ? `Showing latest <strong class="tnum">${orders.length}</strong> of <strong class="tnum">${data.total_matching}</strong> matching orders (newest first)`
+            : `Showing <strong class="tnum">${orders.length}</strong> order${orders.length !== 1 ? "s" : ""} (newest first)`;
+          noteEl.innerHTML = `<span>${leftText}</span><span class="section-meta">Click any phone or Track to inspect full customer history</span>`;
+        }
+      } catch (_) {
+        // Fallback to standard navigation if fetch fails
+        window.location.href = url.toString();
+      }
+    }
+
+    function focusSearch() {
+      const input = document.getElementById("global-search-input");
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+
+    function setQueueFilter(mode) {
+      document.querySelectorAll("#ticket-queue .filter-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === mode);
+      });
+      const cards = document.querySelectorAll("#ticket-list .ticket-card");
+      let visible = 0;
+      cards.forEach((card) => {
+        const delayed = card.dataset.delayed === "1";
+        const multi = card.dataset.multi === "1";
+        let show = true;
+        if (mode === "flagged") show = delayed || multi;
+        if (mode === "delayed") show = delayed;
+        if (mode === "multi") show = multi;
+        card.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+      const badge = document.getElementById("queue-visible-count");
+      if (badge) badge.textContent = String(visible);
+      const emptyEl = document.getElementById("queue-empty-filter");
+      if (emptyEl) emptyEl.style.display = visible === 0 && cards.length > 0 ? "block" : "none";
+    }
+
+    async function copyText(text, triggerEl) {
+      try {
+        await navigator.clipboard.writeText(text);
+        if (triggerEl) {
+          const existing = triggerEl.querySelector(".copy-badge");
+          if (existing) existing.remove();
+          const badge = document.createElement("span");
+          badge.className = "copy-badge";
+          badge.textContent = "Copied";
+          triggerEl.appendChild(badge);
+          setTimeout(() => badge.remove(), 1200);
+        }
+      } catch (_) {
+        // Clipboard permission unavailable
+      }
+    }
+
+    async function rewriteReply(ticketId, overrideTone) {
+      const textarea = document.getElementById("reply-" + ticketId);
+      const toast = document.getElementById("toast-" + ticketId);
+      const btn = document.getElementById("rewrite-btn-" + ticketId);
+      const toneSelect = document.getElementById("tone-" + ticketId);
+      const card = document.getElementById("ticket-" + ticketId);
+      const draft = textarea.value.trim();
+
+      if (!draft) {
+        toast.className = "toast toast-error";
+        toast.textContent = "Write or keep a draft before rewriting.";
+        return;
+      }
+
+      if (overrideTone && toneSelect) {
+        toneSelect.value = overrideTone;
+      }
+      const tone = overrideTone || (toneSelect ? toneSelect.value : "natural");
+
+      const toneButtons = card ? card.querySelectorAll(".tone-pill") : [];
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Rewriting...";
+      }
+      toneButtons.forEach((b) => (b.disabled = true));
+      toast.className = "toast";
+      toast.textContent = "";
+
+      try {
+        const res = await fetch(`/api/tickets/${encodeURIComponent(ticketId)}/rewrite`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ draft, tone }),
+        });
+        const data = await res.json();
+        if (res.ok && data.ok && data.rewritten) {
+          textarea.value = data.rewritten;
+          toast.className = "toast";
+          toast.textContent = "Rewritten with AI";
+        } else {
+          toast.className = "toast toast-error";
+          toast.textContent = data.error || "AI rewrite unavailable. Draft kept unchanged.";
+        }
+      } catch (_) {
+        toast.className = "toast toast-error";
+        toast.textContent = "Network error during AI rewrite. Draft kept unchanged.";
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = "&#10024; Rewrite with AI";
+        }
+        toneButtons.forEach((b) => (b.disabled = false));
+      }
+    }
+
+    async function sendReply(ticketId) {
+      const textarea = document.getElementById("reply-" + ticketId);
+      const toast = document.getElementById("toast-" + ticketId);
+      const reply = textarea.value.trim();
+      if (!reply) {
+        alert("Reply text cannot be empty.");
+        return;
+      }
+      const res = await fetch(`/api/tickets/${ticketId}/reply`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reply }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        toast.textContent = "Sent & ticket closed";
+        setTimeout(() => {
+          const card = document.getElementById("ticket-" + ticketId);
+          if (card) card.remove();
+          const counter = document.getElementById("open-ticket-count");
+          if (counter) counter.textContent = Math.max(0, parseInt(counter.textContent, 10) - 1);
+          const visible = document.querySelectorAll('#ticket-list .ticket-card:not([style*="display: none"])').length;
+          const badge = document.getElementById("queue-visible-count");
+          if (badge) badge.textContent = String(visible);
+        }, 450);
+      } else {
+        alert(data.error || "Failed to send reply.");
+      }
+    }
+
+    function copyReply(ticketId) {
+      const textarea = document.getElementById("reply-" + ticketId);
+      navigator.clipboard.writeText(textarea.value);
+      const toast = document.getElementById("toast-" + ticketId);
+      toast.textContent = "Copied draft";
+      setTimeout(() => (toast.textContent = ""), 1500);
+    }
+
+    async function resetDemo() {
+      await fetch("/api/reset", { method: "POST" });
+      window.location.href = "/";
+    }
+  </script>
+</body>
+</html>

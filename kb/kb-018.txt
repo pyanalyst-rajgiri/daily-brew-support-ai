@@ -1,0 +1,3 @@
+- id: kb-018
+  topic: health-safety
+  text: Classic Cold Brew, Roasted Beans, and Instant Coffee contain 100% Arabica coffee and water with no added sugar, dairy, or gluten. Hazelnut Cold Brew uses natural hazelnut flavoring in a facility that also handles nuts; severe allergy customers should consult their doctor.

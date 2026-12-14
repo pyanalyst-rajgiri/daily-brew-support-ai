@@ -1,0 +1,38 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-09T15:10:00,email,"Following up again on DB10231, still not delivered!",open
+T504,9876500265,2026-11-20T19:17:00,whatsapp,Courier hasn't delivered my cold brew yet,open
+T505,9876500239,2026-11-30T17:09:00,instagram,where is my order?? tracking has not moved,open
+T506,9876500402,2026-11-28T07:46:00,email,where is my order?? tracking has not moved,open
+T507,9876500228,2026-11-21T19:01:00,instagram,Courier hasn't delivered my cold brew yet,open
+T508,9876500215,2026-11-21T17:04:00,email,"It's been over a week since shipping, please check",open
+T509,9876500485,2026-11-23T00:34:00,instagram,Courier hasn't delivered my cold brew yet,open
+T510,9876500147,2026-12-01T17:01:00,email,Courier hasn't delivered my cold brew yet,open
+T511,9876500486,2026-11-27T03:09:00,email,where is my order?? tracking has not moved,open
+T512,9876500214,2026-11-22T01:46:00,whatsapp,Courier hasn't delivered my cold brew yet,open
+T513,9876500422,2026-11-20T22:49:00,whatsapp,Courier hasn't delivered my cold brew yet,open
+T514,9876500248,2026-11-26T21:02:00,whatsapp,where is my order?? tracking has not moved,open
+T515,9876500233,2026-11-17T15:59:00,instagram,Courier hasn't delivered my cold brew yet,open
+T516,9876500140,2026-12-01T22:52:00,email,App says delivered but I didn't receive the parcel,open
+T517,9876500119,2026-11-25T11:45:00,email,"Received box with one leaked bottle, need help",open
+T518,9876500509,2026-12-02T14:56:00,instagram,App says delivered but I didn't receive the parcel,open
+T519,9876500457,2026-11-27T11:37:00,instagram,App says delivered but I didn't receive the parcel,open
+T520,9876500476,2026-11-18T13:15:00,whatsapp,"Received box with one leaked bottle, need help",open
+T521,9876500261,2026-11-18T04:51:00,whatsapp,"Received box with one leaked bottle, need help",open
+T522,9876500302,2026-12-14T11:47:00,whatsapp,"Order placed days ago, why is it still packed?",open
+T523,9876500279,2026-11-24T22:39:00,whatsapp,App says delivered but I didn't receive the parcel,open
+T524,9876500116,2026-11-22T11:35:00,email,App says delivered but I didn't receive the parcel,open
+T525,9876500460,2026-12-10T07:54:00,instagram,"It's been over a week since shipping, please check",open
+T526,9876500407,2026-12-06T15:15:00,whatsapp,App says delivered but I didn't receive the parcel,open
+T527,9876500199,2026-12-06T19:11:00,instagram,Why was my order returned without calling me?,closed
+T528,9876500226,2026-12-07T01:19:00,instagram,"Received box with one leaked bottle, need help",closed
+T529,9876500303,2026-11-28T04:06:00,email,App says delivered but I didn't receive the parcel,closed
+T530,9876500277,2026-12-11T09:12:00,whatsapp,"Received box with one leaked bottle, need help",closed
+T531,9876500134,2026-11-18T04:26:00,email,"Received box with one leaked bottle, need help",closed
+T532,9876500274,2026-11-20T12:49:00,instagram,App says delivered but I didn't receive the parcel,closed
+T533,9876500436,2026-12-11T09:46:00,email,where is my order?? tracking has not moved,closed
+T534,9876500202,2026-12-05T13:18:00,instagram,App says delivered but I didn't receive the parcel,closed
+T535,9876500331,2026-11-28T16:24:00,email,"Received box with one leaked bottle, need help",closed
+T536,9876500265,2026-12-14T10:16:00,whatsapp,Still waiting for an update from yesterday!,open
+T537,9876500239,2026-12-14T12:16:00,whatsapp,Still waiting for an update from yesterday!,open

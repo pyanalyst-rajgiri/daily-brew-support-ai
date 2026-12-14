@@ -1,0 +1,3 @@
+- id: kb-016
+  topic: orders
+  text: Orders can be cancelled or the delivery address updated within 2 hours of placing the order, before warehouse packing begins. Once packed, share your order ID with our support team for help.

@@ -1,0 +1,3 @@
+- id: kb-009
+  topic: brewing
+  text: Serve Daily Brew Cold Brew chilled straight over ice, or dilute 1:1 with milk or oat milk. Do not boil the cold brew bottles or heat them directly on a stove.

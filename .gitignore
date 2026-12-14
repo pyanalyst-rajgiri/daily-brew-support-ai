@@ -1,0 +1,19 @@
+# Secrets & local environment
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Databases & temporary outputs
+*.db
+*.sqlite
+*.sqlite3
+brew_buddy_cache.json
+.github/modernize/
+.DS_Store
+Thumbs.db

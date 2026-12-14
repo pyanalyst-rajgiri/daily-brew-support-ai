@@ -1,0 +1,3 @@
+- id: kb-010
+  topic: brewing
+  text: For Daily Brew Instant Coffee, mix 1 teaspoon (2g) in 150 ml hot water or cold milk. For Roasted Beans in a French press, use a 1:15 coffee-to-water ratio and steep for 4 minutes.

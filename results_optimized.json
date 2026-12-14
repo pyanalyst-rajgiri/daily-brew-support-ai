@@ -1,0 +1,137 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For a homemade cold brew: mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 312,
+    "output_tokens": 121,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.31)",
+    "latency_s": 0.72
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Keep it refrigerated at 2–6 °C and finish it within 7 days after opening.",
+    "input_tokens": 311,
+    "output_tokens": 101,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.15)",
+    "latency_s": 0.67
+  },
+  {
+    "question": "Is it okay to drink Daily Brew cold brew during pregnancy?",
+    "answer": "Daily Brew is a food product, not medicine. For any pregnancy‑related questions, please consult your doctor.",
+    "input_tokens": 318,
+    "output_tokens": 129,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.13)",
+    "latency_s": 0.4
+  },
+  {
+    "question": "I have high blood pressure and take heart medication, can I drink 2 bottles of cold brew a day?",
+    "answer": "I’m not sure about that. It’s best to check with your doctor or our support team for personalized advice.",
+    "input_tokens": 325,
+    "output_tokens": 185,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.16)",
+    "latency_s": 0.74
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure. Would you like me to connect you to support?",
+    "input_tokens": 150,
+    "output_tokens": 168,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.00)",
+    "latency_s": 0.4
+  },
+  {
+    "question": "My order hasn't arrived and it has been 10 days, this is ridiculous! Where is my coffee?!",
+    "answer": "I'm sorry for the delay! Daily Brew orders ship in 1–2 business days and delivery usually takes 3–7 business days depending on your pin code. Please share your order number so I can connect you to our support team right away.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "model": "rule-skip-llm",
+    "route": "order-status-rule",
+    "latency_s": 0.0
+  },
+  {
+    "question": "cold brew kitne din chalega open karne ke baad?",
+    "answer": "Cold brew ko kholne ke baad 7 din ke andar khatam karna chahiye.",
+    "input_tokens": 327,
+    "output_tokens": 124,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.20)",
+    "latency_s": 0.67
+  },
+  {
+    "question": "bhai order cancel karna hai, abhi 1 ghante pehle place kiya tha, kaise karu?",
+    "answer": "Orders can be cancelled within 2 hours of placing the order, before warehouse packing begins.  \nSince you placed it an hour ago, you can still cancel it—just open the order in the app or website and choose “Cancel.”",
+    "input_tokens": 330,
+    "output_tokens": 241,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.26)",
+    "latency_s": 0.59
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore where I can walk in and sit?",
+    "answer": "I’m not sure. I can connect you with support to find out.",
+    "input_tokens": 161,
+    "output_tokens": 59,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.00)",
+    "latency_s": 0.67
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew vs one cup of instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew contains about **150 mg** of caffeine, while one cup of our instant coffee contains about **60 mg**.",
+    "input_tokens": 321,
+    "output_tokens": 138,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.53)",
+    "latency_s": 0.72
+  },
+  {
+    "question": "What is the price of Daily Brew Classic Cold Brew 6-pack and does it have added sugar?",
+    "answer": "Daily Brew Classic Cold Brew (200 ml × 6 pack) costs ₹540 (MRP ₹600). It contains no added sugar.",
+    "input_tokens": 361,
+    "output_tokens": 109,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.26)",
+    "latency_s": 0.42
+  },
+  {
+    "question": "Is there any discount code I can use on a 600 rupee order?",
+    "answer": "Yes – use code **BREW15** at checkout for a flat 15 % discount on orders above ₹499. If you pay in advance, you’ll also get free shipping.",
+    "input_tokens": 316,
+    "output_tokens": 164,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.34)",
+    "latency_s": 6.97
+  },
+  {
+    "question": "Do you sell decaf coffee?",
+    "answer": "No, Daily Brew does not currently sell decaf coffee. Our instant coffee (60 mg per cup) is our lowest‑caffeine option.",
+    "input_tokens": 337,
+    "output_tokens": 157,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.24)",
+    "latency_s": 6.9
+  },
+  {
+    "question": "One bottle in my delivered box leaked during shipping, what should I do?",
+    "answer": "If a bottle leaked, report it within 48 hours of delivery. Send your order number and a clear photo to our support team, and they’ll verify the issue and arrange a replacement or full refund.",
+    "input_tokens": 311,
+    "output_tokens": 123,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.12)",
+    "latency_s": 6.84
+  },
+  {
+    "question": "Can I boil the cold brew bottle on the stove to drink it hot?",
+    "answer": "No – the cold‑brew bottles are not meant to be boiled or heated directly on a stove. If you need a hot drink, you can pour the cold brew into a cup and warm it gently in a microwave or by adding hot water, but never boil the bottle itself. If you have any other questions, I can connect you to support.",
+    "input_tokens": 314,
+    "output_tokens": 135,
+    "model": "openai/gpt-oss-20b",
+    "route": "retrieval-fast (sim=0.24)",
+    "latency_s": 6.8
+  }
+]

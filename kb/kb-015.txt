@@ -1,0 +1,3 @@
+- id: kb-015
+  topic: orders
+  text: Daily Brew accepts UPI, credit/debit cards, netbanking, and Cash on Delivery (COD). Orders under ₹499 have a ₹49 shipping charge, and COD orders carry a ₹30 handling fee.

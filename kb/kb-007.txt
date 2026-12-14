@@ -1,0 +1,3 @@
+- id: kb-007
+  topic: products
+  text: Daily Brew Roasted Coffee Beans (250g) cost ₹399 and are 100% Arabica medium roast from Chikmagalur. Available as whole bean or ground for French press, pour-over, or espresso.
